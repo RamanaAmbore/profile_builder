@@ -55,6 +55,12 @@ Quick reference:
 - nginx site config: [deploy/nginx.conf](deploy/nginx.conf) → `/etc/nginx/sites-available/ramanaambore.me`
 - Production port: `127.0.0.1:8002` (uvicorn, 2 workers, `User=www-data`)
 
+## Next major improvement
+
+- Compile Tailwind CSS locally and serve a static generated stylesheet instead of using `https://cdn.tailwindcss.com`.
+- This preserves the existing page layout and visuals while removing runtime Tailwind processing from the critical path.
+- It is the highest-impact frontend performance improvement after the current on-demand Plotly optimization.
+
 ## Tech stack
 
 - **Python 3.10+** — FastAPI, Uvicorn, Jinja2, PyYAML, Plotly, ReportLab, Markdown

@@ -105,3 +105,40 @@ img[src*="profile_photo"] { filter: saturate(1.05); }
 
 /* Card info panel slides up from above the footer. No extra CSS needed —
    AlpineJS x-show / x-transition handle visibility and animation. */
+
+/* Theme extension classes that were previously provided by runtime Tailwind config. */
+.font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+.bg-bg-900 { background-color: #f8fafc; }
+.bg-bg-800 { background-color: #ffffff; }
+.bg-bg-700 { background-color: #f1f5f9; }
+
+.text-accent-cyan { color: #0891b2; }
+.text-accent-indigo { color: #1d4ed8; }
+.text-accent-violet { color: #059669; }
+
+.bg-accent-cyan { background-color: #0891b2; }
+.bg-accent-indigo { background-color: #1d4ed8; }
+.bg-accent-violet { background-color: #059669; }
+
+.bg-accent-cyan\/10 { background-color: rgba(8,145,178,0.1); }
+.border-accent-cyan\/20 { border-color: rgba(8,145,178,0.2); }
+.border-accent-cyan\/30 { border-color: rgba(8,145,178,0.3); }
+.border-accent-cyan\/40 { border-color: rgba(8,145,178,0.4); }
+.border-accent-cyan\/50 { border-color: rgba(8,145,178,0.5); }
+
+.from-accent-cyan { --tw-gradient-from: #0891b2; }
+.from-accent-cyan\/50 { --tw-gradient-from: rgba(8,145,178,0.5); }
+.from-accent-indigo { --tw-gradient-from: #1d4ed8; }
+.via-accent-cyan\/50 { --tw-gradient-stops: var(--tw-gradient-from), rgba(8,145,178,0.5), var(--tw-gradient-to, rgba(255,255,255,0)); }
+.via-accent-indigo { --tw-gradient-stops: var(--tw-gradient-from), #1d4ed8, var(--tw-gradient-to, rgba(255,255,255,0)); }
+.via-accent-violet { --tw-gradient-stops: var(--tw-gradient-from), #059669, var(--tw-gradient-to, rgba(255,255,255,0)); }
+.to-accent-indigo { --tw-gradient-to: #1d4ed8; }
+.to-accent-violet { --tw-gradient-to: #059669; }
+
+.shadow-accent-indigo\/20 { box-shadow: 0 10px 15px -3px rgba(29,78,216,0.2), 0 4px 6px -2px rgba(15,23,42,0.025); }
+.shadow-accent-indigo\/25 { box-shadow: 0 12px 20px -5px rgba(29,78,216,0.25), 0 6px 8px -4px rgba(15,23,42,0.03); }
+
+.selection\:bg-accent-cyan\/25::selection { background-color: rgba(8,145,178,0.25); }
+.selection\:text-slate-900::selection { color: #0f172a; }
