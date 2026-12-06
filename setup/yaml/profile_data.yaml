@@ -1,21 +1,25 @@
 name: RAMANA RAO AMBORE
 designation: Principal FinTech Engineer & Quant Developer
-name suffix: 'FRM'
+name suffix: 'FRM, CCAP'
 profile: |
-  Principal FinTech engineer and quant developer with 30+ years of experience
+  Principal FinTech engineer and quant developer with 25+ years of experience
   modernizing mission-critical financial systems, building algorithmic trading
   platforms, and delivering cloud-native data solutions at enterprise scale.
   FRM-certified (GARP, 2022) with deep, working knowledge of options pricing
   (Black-Scholes), Greeks (Δ, Γ, Θ, ν, ρ), implied volatility surfaces, and
   derivatives risk — applied in a live algorithmic trading platform.
-  CFA Levels 1 & 2 cleared; pursuing Level 3. Fluent across Python, Java,
-  Spark, AWS, and Snowflake; actively applying Gen AI tooling (LLMs, Claude Code)
-  to accelerate modernization and code-analysis workflows. Recipient of the
-  NTT Innovation Award, ranked among the top 40 innovators globally.
-  Built an in-house legacy modernization toolkit — Rambo (mainframe dependency
-  analytics), Cobra (COBOL AST parser and data-lineage engine), and automated
-  VSAM-to-DB2 re-engineering — delivering the full decommissioning lifecycle
-  without third-party tooling. U.S. work-authorized — no visa sponsorship required.
+  CCAP-certified (Claude Certified Architect – Professional, Anthropic, 2026),
+  with hands-on experience architecting, building, and operating a live,
+  real-money production system end to end with Claude Code as an AI engineering
+  partner — feature design, multi-agent code review, and security auditing on
+  a system handling real financial transactions. CFA Levels 1 & 2 cleared;
+  pursuing Level 3. Fluent across Python, Java, Spark, AWS, and Snowflake.
+  Recipient of the NTT Innovation Award, ranked among the top 40 innovators
+  globally. Built an in-house legacy modernization toolkit — Rambo (mainframe
+  dependency analytics), Cobra (COBOL AST parser and data-lineage engine), and
+  automated VSAM-to-DB2 re-engineering — delivering the full decommissioning
+  lifecycle without third-party tooling. U.S. work-authorized — no visa
+  sponsorship required.
 experience summary:
   - Architecting a distributed fee-calculation engine at Fidelity Investments on
     AWS (Lambda, Step Functions) and Snowflake — replacing overnight batch billing
@@ -173,8 +177,8 @@ technical skills:
     duration: 3
   claude code:
     icon: claude.svg
-    level: 4
-    hover: Gen AI-assisted development using Claude Code — COBOL code analysis, documentation generation, full-stack prototyping, and legacy modernization acceleration on large financial codebases.
+    level: 5
+    hover: CCAP-certified (Claude Certified Architect – Professional, Anthropic 2026). Architected, built, and operate a live, real-money production trading platform (ramboq.com) end to end with Claude Code — feature design, multi-agent code review, and security auditing — plus COBOL code analysis, documentation generation, and legacy modernization acceleration on large financial codebases.
     duration: 1
   streamlit:
     icon: streamlit.png

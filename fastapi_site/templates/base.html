@@ -45,7 +45,7 @@
     "name": "{{ d.name | title }}",
     "givenName": "Ramana",
     "familyName": "Ambore",
-    "honorificSuffix": "FRM",
+    "honorificSuffix": "FRM, CCAP",
     "jobTitle": "{{ d.designation | title }}",
     "description": "{{ seo.description }}",
     "image": "{{ seo.image }}",
@@ -67,11 +67,12 @@
       "@type": "Occupation",
       "name": "Principal FinTech Engineer",
       "occupationLocation": { "@type": "Country", "name": "United States" },
-      "skills": "Python, Java, AWS, Snowflake, Spark, COBOL, Spring Boot, Algorithmic Trading, Gen AI"
+      "skills": "Python, Java, AWS, Snowflake, Spark, COBOL, Spring Boot, Algorithmic Trading, Gen AI, AI-Assisted Software Architecture"
     },
     "hasCredential": [
       { "@type": "EducationalOccupationalCredential", "credentialCategory": "Professional Certification", "name": "Financial Risk Manager (FRM)", "recognizedBy": { "@type": "Organization", "name": "GARP" } },
-      { "@type": "EducationalOccupationalCredential", "credentialCategory": "Professional Certification", "name": "CFA Level 2", "recognizedBy": { "@type": "Organization", "name": "CFA Institute" } }
+      { "@type": "EducationalOccupationalCredential", "credentialCategory": "Professional Certification", "name": "Claude Certified Architect - Professional (CCAP)", "recognizedBy": { "@type": "Organization", "name": "Anthropic" } },
+      { "@type": "EducationalOccupationalCredential", "credentialCategory": "Professional Certification", "name": "CFA Level 3 Candidate", "recognizedBy": { "@type": "Organization", "name": "CFA Institute" } }
     ],
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "J.K. Institute of Applied Physics & Technology" },
@@ -82,7 +83,8 @@
       "FinTech", "Algorithmic Trading", "Quantitative Finance", "Derivatives", "Options Pricing",
       "Risk Management", "Legacy Modernization", "COBOL Modernization", "Mainframe Systems",
       "Java", "Python", "Spring Boot", "AWS", "Snowflake", "Apache Spark", "DB2",
-      "Gen AI", "LLM", "Claude Code", "Event-Driven Architecture"
+      "Gen AI", "LLM", "Claude Code", "AI-Assisted Software Architecture", "Agentic Coding",
+      "Event-Driven Architecture"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/ambore",
@@ -114,53 +116,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/static/css/style.css" />
-  <!-- tailwindcdn.js must load (and define window.tailwind) BEFORE this config
-       script runs, or `tailwind.config = {...}` throws ReferenceError and every
-       custom theme color/class (accent-cyan, accent-indigo, font-display, ...)
-       silently never gets generated. Both scripts carry `defer` so they execute
-       in this exact relative order right after parsing, without blocking render. -->
+  <!-- tailwindcdn.js must load (and define window.tailwind) BEFORE tailwind-config.js
+       runs, or `tailwind.config = {...}` throws ReferenceError and every custom
+       theme color/class (accent-cyan, accent-indigo, font-display, ...) silently
+       never gets generated. Both are EXTERNAL `defer` scripts (never inline --
+       `defer` has no effect on an inline <script> per the HTML spec, so an inline
+       config block here would execute immediately, before this file even loads,
+       reproducing the exact bug this comment is warning about) so relative
+       document order is real, browser-enforced ordering without blocking render. -->
   <script defer src="/static/js/tailwindcdn.js"></script>
-  <script defer>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            bg: {
-              900: '#f8fafc',
-              800: '#ffffff',
-              700: '#f1f5f9',
-            },
-            accent: {
-              cyan: '#0891b2',
-              indigo: '#1d4ed8',
-              violet: '#059669',
-            },
-          },
-          animation: {
-            'fade-up': 'fadeUp 0.8s ease-out forwards',
-            'blob': 'blob 18s infinite',
-          },
-          keyframes: {
-            fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(24px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            blob: {
-              '0%,100%': { transform: 'translate(0,0) scale(1)' },
-              '33%': { transform: 'translate(40px,-60px) scale(1.1)' },
-              '66%': { transform: 'translate(-30px,30px) scale(0.95)' },
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <script defer src="/static/js/tailwind-config.js"></script>
   <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
 </head>
 <body class="bg-bg-900 text-slate-800 font-sans antialiased selection:bg-accent-cyan/25 selection:text-slate-900">

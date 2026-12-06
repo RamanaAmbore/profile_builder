@@ -64,18 +64,20 @@ def build_seo(data: dict[str, Any]) -> dict[str, str]:
     designation = str(data.get("designation", "")).title()
     title = f"{name} — {designation}"
     description = (
-        f"{name} — FRM-certified Principal FinTech Engineer & Quant Developer with 30+ years "
-        f"modernizing mission-critical financial systems, building live derivatives trading platforms, "
-        f"and delivering cloud-native AWS/Snowflake solutions at Fidelity Investments and NTT DATA. "
-        f"CFA L2. Open to senior engineering & FinTech leadership roles."
+        f"{name} — FRM & CCAP-certified Principal FinTech Engineer & Quant Developer with 25+ years "
+        f"modernizing mission-critical financial systems, building live AI-assisted derivatives "
+        f"trading platforms with Claude Code, and delivering cloud-native AWS/Snowflake solutions at "
+        f"Fidelity Investments and NTT DATA. CFA Level 3 Candidate. Open to senior engineering, "
+        f"FinTech, and AI-driven software architecture leadership roles."
     )
     keywords = (
-        "Ramana Ambore, FRM certified, CFA Level 2, Principal FinTech Engineer, Quant Developer, "
-        "algorithmic trading, derivatives, options pricing, Black-Scholes, legacy modernization, "
-        "COBOL modernization, mainframe to cloud, Java Spring Boot, Python, AWS Lambda, Snowflake, "
-        "Spark, Gen AI engineer, LLM, Claude Code, Fidelity Investments, NTT DATA, "
-        "fee calculation engine, event-driven architecture, fintech jobs, senior software engineer, "
-        "Merrimack NH, U.S. work authorized, no visa sponsorship, open to work"
+        "Ramana Ambore, FRM certified, CCAP certified, Claude Certified Architect, CFA Level 3 Candidate, "
+        "Principal FinTech Engineer, Quant Developer, algorithmic trading, derivatives, options pricing, "
+        "Black-Scholes, legacy modernization, COBOL modernization, mainframe to cloud, Java Spring Boot, "
+        "Python, AWS Lambda, Snowflake, Spark, Gen AI engineer, LLM, Claude Code, AI-assisted software "
+        "architecture, agentic coding, Fidelity Investments, NTT DATA, fee calculation engine, "
+        "event-driven architecture, fintech jobs, senior software engineer, Merrimack NH, "
+        "U.S. work authorized, no visa sponsorship, open to work"
     )
     return {
         "title": title,
