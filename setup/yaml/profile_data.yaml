@@ -294,11 +294,15 @@ portfolio:
     icon: rambo.png
     link: https://ramboq.com
     github: https://github.com/RamanaAmbore/ramboquant-algo-trader
-    # TODO: replace with the real 4-screenshot gallery once Pulse/Derivatives/Orders/Charts
-    # screenshots exist — see CLAUDE.md "Portfolio screenshot gallery" section. The template
-    # already supports `images: [{file, label}, ...]` for a 2x2 click-to-enlarge gallery;
-    # switch back to that list (see git history on this line) once the 4 files are ready.
-    image: rambo_quant_dashboard.png
+    images:
+      - file: rambo_pulse.jpg
+        label: Pulse
+      - file: rambo_derivatives.jpg
+        label: Derivatives
+      - file: rambo_automation.jpg
+        label: Automation
+      - file: rambo_charts.jpg
+        label: Charts
     summary: |
       A production-grade FinTech SaaS platform built for RamboQuant Analytics LLP
       (ramboq.com) — demonstrating full-stack FinTech and quant engineering skills,

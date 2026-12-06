@@ -51,15 +51,15 @@ A portfolio entry can carry either:
 - `image: <file>` (singular) — the old single-image fallback, still supported for any entry
   without a gallery.
 
-The RamboQuant portfolio entry currently uses the single-`image:` fallback
-(`rambo_quant_dashboard.png`) — the gallery was tried with 4 entries all pointing at that
-same placeholder file, but 4 identical tiles labeled Pulse/Derivatives/Orders/Charts on a
-live public page reads as broken, so it was reverted pending real screenshots. Real
-positions, P&L figures, and account codes must never appear in a public screenshot — capture
-from dev.ramboq.com in demo/sim mode, or use operator-supplied images with sensitive data
-redacted. Once 4 real files exist, switch back to
-`images: [{file: ..., label: Pulse}, ...]` — no template change needed, it's a pure YAML
-edit (see git history on this section for the exact shape).
+The RamboQuant portfolio entry uses the real 4-screenshot gallery (2026-12-06): operator-
+supplied DEMO-mode captures of Pulse, Derivatives, Automation, and Charts
+(`rambo_pulse.jpg`, `rambo_derivatives.jpg`, `rambo_automation.jpg`, `rambo_charts.jpg` in
+`setup/images/`), resized to 1600px wide and re-encoded as JPEG (sips, quality 82) to keep
+each file under ~500KB — the raw screenshots were 1.2-2.9MB PNGs. All four show the DEMO
+badge and only masked account codes (`ZG####`/`ZJ####`, this platform's own
+`mask_account()` convention) — never real/unmasked account identifiers. Real positions,
+P&L figures, and account codes must never appear in a public screenshot; any future
+replacement must keep the same DEMO-mode-only, masked-accounts-only standard.
 
 ## Alpine.js conventions
 
