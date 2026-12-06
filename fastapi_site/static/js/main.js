@@ -1,3 +1,17 @@
+// Hide the branded preloader once the page (incl. deferred Tailwind/Alpine
+// scripts) has fully loaded. A short grace period after `load` lets Tailwind's
+// own JIT finish injecting its generated classes, so content underneath is
+// actually styled correctly by the time the preloader fades away.
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const preloader = document.getElementById('preloader');
+    if (!preloader) return;
+    preloader.style.opacity = '0';
+    preloader.style.pointerEvents = 'none';
+    setTimeout(() => preloader.remove(), 400);
+  }, 150);
+});
+
 // Reveal on scroll
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {

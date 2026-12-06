@@ -130,6 +130,27 @@
 </head>
 <body class="bg-bg-900 text-slate-800 font-sans antialiased selection:bg-accent-cyan/25 selection:text-slate-900">
 
+  <!-- Branded preloader — covers the FOUC window where the page is parsed but
+       Tailwind's runtime JIT (loaded via deferred <script>, see above) hasn't
+       compiled its utility classes yet, so un-styled elements (e.g. the 500x500
+       hero photo with no inline size) would otherwise flash at native size.
+       Pure inline CSS only — no Tailwind class dependency, so it renders
+       correctly from first paint regardless of Tailwind's own load timing.
+       Hidden via main.js once the window's `load` event fires (+ a short grace
+       period for Tailwind's own post-load class injection to settle). -->
+  <div id="preloader" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0f172a;transition:opacity 0.35s ease-out;">
+    <img src="/images/rambo_pulse.jpg" alt="Loading"
+         style="max-width:min(420px,80vw);max-height:60vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.45);object-fit:cover;" />
+  </div>
+  <script>
+    // Hard fallback in case main.js fails to load/execute for any reason --
+    // the preloader must never get stuck covering the page indefinitely.
+    setTimeout(() => {
+      const p = document.getElementById('preloader');
+      if (p) p.remove();
+    }, 4000);
+  </script>
+
   {% block body %}{% endblock %}
 
   <script src="/static/js/main.js"></script>
