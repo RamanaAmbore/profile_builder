@@ -51,11 +51,15 @@ A portfolio entry can carry either:
 - `image: <file>` (singular) — the old single-image fallback, still supported for any entry
   without a gallery.
 
-The RamboQuant portfolio entry currently has 4 `images` entries labeled Pulse, Derivatives,
-Orders, Charts — **all 4 still point at the same placeholder file
-(`rambo_quant_dashboard.png`)** pending real screenshots of those four ramboq pages. Replace
-the `file:` values once real screenshots exist; no template change needed, it's a pure YAML
-edit.
+The RamboQuant portfolio entry currently uses the single-`image:` fallback
+(`rambo_quant_dashboard.png`) — the gallery was tried with 4 entries all pointing at that
+same placeholder file, but 4 identical tiles labeled Pulse/Derivatives/Orders/Charts on a
+live public page reads as broken, so it was reverted pending real screenshots. Real
+positions, P&L figures, and account codes must never appear in a public screenshot — capture
+from dev.ramboq.com in demo/sim mode, or use operator-supplied images with sensitive data
+redacted. Once 4 real files exist, switch back to
+`images: [{file: ..., label: Pulse}, ...]` — no template change needed, it's a pure YAML
+edit (see git history on this section for the exact shape).
 
 ## Alpine.js conventions
 
@@ -72,21 +76,35 @@ overlay rather than adding local per-component modal state.
 
 ## Deployment
 
-Push to `main` → GitHub webhook → `adnanh/webhook` listener (port 9000 on the server,
-shared with at least one other small site via the same `hooks.json`) → fires
-`deploy/deploy.sh` → `git fetch && git reset --hard origin/main`, installs deps into the
-FastAPI venv, restarts `streamlit_profile_builder.service`. The script also self-syncs
-`deploy/hooks.json` → `/opt/webhook/hooks.json` and restarts the webhook service last (it's
-its own parent process, so this must be the final step).
+Push to `main` → GitHub webhook POSTs to `https://ramanaambore.me/hooks/deploy` (nginx
+proxies `/hooks/` to the local `adnanh/webhook` listener on port 9000 — GitHub never talks
+to port 9000 directly; the firewall only allows 22/80/443) → fires `deploy/deploy.sh` →
+`git fetch && git reset --hard origin/main`, installs deps into the FastAPI venv, restarts
+`streamlit_profile_builder.service`. **`/opt/webhook/deploy.sh` is a separate file outside
+this repo's own checkout and does NOT auto-sync from `deploy/deploy.sh`** — a change to the
+script needs a manual `scp`/copy to the server in addition to pushing.
 
 Server layout mirrors ramboq's: `/opt/streamlit_profile_builder` sits alongside
 `/opt/ramboq` / `/opt/ramboq_dev` under the same `/opt/` parent. This is a **separate**
 webhook listener instance from ramboq's own (`ramboq_hook.service`, port 9001) — no shared
-state, no port conflict, but also no shared hardening: unlike ramboq's hook, this one's
-GitHub webhook has **no HMAC secret / signature verification** on the trigger rule (it
-matches on `ref == refs/heads/main` only). A worthwhile future hardening pass, not yet done
-— low real-world risk since the deploy script only ever pulls from the real authenticated
-GitHub repo, so a forged trigger can at most cause a disruptive restart, not inject code.
+state, no port conflict.
+
+**`/opt/webhook/hooks.json` is shared with at least one other, unrelated project**
+(deployed from a different repo entirely) that added its own hook entry directly on the
+server, never through this repo. `deploy/hooks.json` in THIS repo only ever lists the one
+hook id this project owns (`deploy`) — never add another project's hook definition here.
+The deploy script merges by `id` (replaces/inserts only the ids this repo defines, leaves
+every other id on the live file untouched) specifically because an earlier version did a
+blind `cp` and silently deleted the other project's hook entry the first time this pipeline
+ran after a long quiet period. If you ever touch the hooks-sync block in `deploy/deploy.sh`,
+re-verify `cat /opt/webhook/hooks.json` on the server still lists every hook id it should
+after your next deploy, not just this project's own.
+
+**If `.git` ownership ever regresses to a permission error on push** (`insufficient
+permission for adding an object to repository database .git/objects` in
+`journalctl -u webhook.service`), it's because `webhook.service` runs as `www-data` but
+some `.git/objects` entries got created by `root` (e.g. an SSH session running `git`
+commands directly as root). Fix: `sudo chown -R www-data:www-data /opt/streamlit_profile_builder`.
 
 There is no single prod/dev split here — `main` is the only branch and it IS production.
 Before pushing anything non-trivial, consider testing locally first:

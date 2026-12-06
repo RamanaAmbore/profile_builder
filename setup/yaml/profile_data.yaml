@@ -290,15 +290,11 @@ portfolio:
     icon: rambo.png
     link: https://ramboq.com
     github: https://github.com/RamanaAmbore/ramboquant-algo-trader
-    images:
-      - file: rambo_quant_dashboard.png
-        label: Pulse
-      - file: rambo_quant_dashboard.png
-        label: Derivatives
-      - file: rambo_quant_dashboard.png
-        label: Orders
-      - file: rambo_quant_dashboard.png
-        label: Charts
+    # TODO: replace with the real 4-screenshot gallery once Pulse/Derivatives/Orders/Charts
+    # screenshots exist — see CLAUDE.md "Portfolio screenshot gallery" section. The template
+    # already supports `images: [{file, label}, ...]` for a 2x2 click-to-enlarge gallery;
+    # switch back to that list (see git history on this line) once the 4 files are ready.
+    image: rambo_quant_dashboard.png
     summary: |
       A production-grade FinTech SaaS platform built for RamboQuant Analytics LLP
       (ramboq.com) — demonstrating full-stack FinTech and quant engineering skills,
@@ -317,20 +313,31 @@ portfolio:
     technology: Python, Litestar 2.x, SvelteKit, PostgreSQL, SQLAlchemy, Polars, Pandas, NumPy, Google Gemini 2.5, Zerodha Kite API, Dhan API, Groww API, WebSockets, Dash, Plotly, AG Grid, Tailwind CSS, Telegram API, JWT Auth
     additional information: |
       **Project: RamboQuant Analytics — FinTech SaaS & Derivatives Platform**
-      **Description:** This project aims to develop a sophisticated algorithmic trading platform designed to identify and capitalize on short-term market inefficiencies in option prices.
+      **Description:** A live, production FinTech SaaS platform for RamboQuant Analytics LLP
+      (ramboq.com) — a full-stack algorithmic trading and portfolio-management system, not a
+      personal trading bot.
 
       **Key Achievements:**
-      - **Brokerage Integration:** Fully integrated with Zerodha’s **KiteConnect API** to enable automated trade execution and real-time market data handling.
-      - **Volatility-Based Trading:** Utilized **implied volatility** and **standard deviation bands** to identify entry points, manage risk, and adjust positions automatically.
-      - **Options Strategies:** Currently implementing automated management of **covered calls** and adjustment logic for existing positions based on market movement.
-
+      - **Multi-Broker Execution:** Live order execution across Zerodha Kite, Dhan, and Groww,
+        with a shared broker-abstraction layer and per-account resilience (a single account's
+        failure degrades only that account, never the whole book).
+      - **Derivatives Analytics:** Black-Scholes/Black-76 Greeks (Δ, Γ, Θ, ν, ρ), multi-leg
+        payoff diagrams, implied-volatility bands, and strategy backtesting with realistic
+        slippage modeling.
+      - **Agent-Driven Automation:** A declarative agent grammar for conditional order/alert
+        automation, backed by an owned-session execution architecture (sim/paper/shadow/live/
+        replay), a firm-wide HALT kill-switch, and a full audit trail.
+      - **AI-Powered Market Intelligence:** Google Gemini 2.5 Flash with Search grounding for
+        daily market outlook and news summarization.
+      - **Partner Ecosystem:** KYC workflows, contribution tracking, and profit-share
+        calculations for a multi-investor LP structure.
 
       **Technical Skills Demonstrated:**
-      
-      * Python development
-      * Algorithmic trading concepts
-      * Data analysis and visualization (Dash, Plotly)
-      * Financial modeling (option Greeks)
+
+      * Full-stack engineering: Python/Litestar backend, SvelteKit/AG Grid frontend
+      * Broker API integration (Zerodha Kite, Dhan, Groww) and WebSocket real-time data
+      * Quantitative finance: option Greeks, implied volatility, payoff/risk modeling
+      * AI-assisted software architecture and engineering practice with Claude Code
 projects:
   Fidelity Talent Source (delivering solutions for Fidelity Investments):
     short label: FTS / Fidelity

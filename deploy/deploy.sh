@@ -38,15 +38,55 @@ log "Installing dependencies"
 log "Restarting $SERVICE"
 sudo /bin/systemctl restart "$SERVICE"
 
-# Sync webhook hook definitions. Restart webhook last — it is the parent
-# process of this script, so restarting it kills this process. All work
-# above is already complete by this point.
+# Sync webhook hook definitions — MERGE by "id", never blind-overwrite.
+# /opt/webhook/hooks.json is a SHARED file: other projects (e.g.
+# marathakalyanam) have their own hook entries added directly on the
+# server, outside this repo. This repo's deploy/hooks.json only ever
+# contains the entries THIS project owns ("deploy"); a blind `cp` would
+# silently delete every other project's hook entry on the next deploy
+# (this happened once — see CLAUDE.md). The merge below replaces/inserts
+# only the ids this repo's own hooks.json defines and leaves every other
+# id on the live file untouched. Restart webhook last — it is the parent
+# process of this script, so restarting it kills this process; all work
+# above is already complete by this point. On any merge failure, the live
+# file is left untouched (never partially written) and restart is skipped.
 HOOKS_SRC="$REPO_DIR/deploy/hooks.json"
 HOOKS_DST="/opt/webhook/hooks.json"
-if [[ -f "$HOOKS_SRC" ]] && ! diff -q "$HOOKS_SRC" "$HOOKS_DST" &>/dev/null; then
-    log "Updating hooks.json and restarting $WEBHOOK_SERVICE"
-    cp "$HOOKS_SRC" "$HOOKS_DST"
-    sudo /bin/systemctl restart "$WEBHOOK_SERVICE"
+if [[ -f "$HOOKS_SRC" ]]; then
+    MERGED_TMP="$(mktemp)"
+    if python3 - "$HOOKS_SRC" "$HOOKS_DST" "$MERGED_TMP" <<'PYEOF'
+import json, sys
+src_path, dst_path, tmp_path = sys.argv[1:4]
+with open(src_path) as f:
+    own_hooks = json.load(f)
+if not isinstance(own_hooks, list):
+    raise SystemExit("deploy/hooks.json must be a JSON list")
+own_ids = {h["id"] for h in own_hooks}
+try:
+    with open(dst_path) as f:
+        live_hooks = json.load(f)
+    if not isinstance(live_hooks, list):
+        live_hooks = []
+except (FileNotFoundError, json.JSONDecodeError):
+    live_hooks = []
+merged = [h for h in live_hooks if h.get("id") not in own_ids] + own_hooks
+with open(tmp_path, "w") as f:
+    json.dump(merged, f, indent=2)
+    f.write("\n")
+PYEOF
+    then
+        if ! diff -q "$MERGED_TMP" "$HOOKS_DST" &>/dev/null; then
+            log "Updating hooks.json (merged by id) and restarting $WEBHOOK_SERVICE"
+            mv "$MERGED_TMP" "$HOOKS_DST"
+            sudo /bin/systemctl restart "$WEBHOOK_SERVICE"
+        else
+            log "hooks.json merge produced no change — skipping restart"
+            rm -f "$MERGED_TMP"
+        fi
+    else
+        log "ERROR: hooks.json merge failed — leaving $HOOKS_DST untouched"
+        rm -f "$MERGED_TMP"
+    fi
 fi
 
 log "Deploy complete: $(git rev-parse --short HEAD)"
