@@ -112,6 +112,14 @@ certifications:
     group: domain
     long label: GARP Certified Financial Risk Manager (FRM), 2022, ID# 502640
     hover: "GARP FRM (2022) — market risk, derivatives pricing, VaR & CVaR modeling, credit risk, and operational risk. Rigorous quantitative exam covering Black-Scholes, Greeks, and interest rate models."
+  CCAP:
+    icon: claude.svg
+    link: https://www.credly.com/badges/e2f0b8fb-d6d7-47d2-9e0b-330d783c16af
+    year: 2026
+    duration: 1000
+    group: domain
+    long label: Claude Certified Architect - Professional (CCAP), Anthropic, 2026
+    hover: "Claude Certified Architect – Professional (CCAP) — AI-driven software architecture and engineering practice with Claude Code, applied end to end on RamboQuant's own production trading platform: feature design, multi-agent code review, and security auditing."
   CFA:
     icon: cfa.png
     link: https://credentials.cfainstitute.org/profile/ramanaraoambore67098/wallet
@@ -281,21 +289,32 @@ portfolio:
   RamboQuant Analytics — FinTech SaaS & Derivatives Platform:
     icon: rambo.png
     link: https://ramboq.com
-    github: https://github.com/RamanaAmbore/ramboq
-    image: rambo_quant_dashboard.png
+    github: https://github.com/RamanaAmbore/ramboquant-algo-trader
+    images:
+      - file: rambo_quant_dashboard.png
+        label: Pulse
+      - file: rambo_quant_dashboard.png
+        label: Derivatives
+      - file: rambo_quant_dashboard.png
+        label: Orders
+      - file: rambo_quant_dashboard.png
+        label: Charts
     summary: |
       A production-grade FinTech SaaS platform built for RamboQuant Analytics LLP
       (ramboq.com) — demonstrating full-stack FinTech and quant engineering skills,
-      not a personal trading system. The platform combines AI-powered market intelligence
-      (Google Gemini 2.5 Flash with Search grounding), an equity-options algorithmic
-      trading engine with Black-Scholes pricing, Greeks-driven signals (Δ, Γ, Θ, ν, ρ),
-      and implied volatility band strategies, and real-time multi-account portfolio
-      tracking across NSE/NFO and MCX markets. Includes a full partner ecosystem with
-      KYC workflows, contribution tracking, and profit-share calculations. Live in
-      production with WebSocket push updates, Zerodha Kite API broker integration,
-      Dash/Plotly Greeks dashboards, and Telegram/email alerts for loss thresholds
-      and market open/close summaries.
-    technology: Python, Litestar 2.x, SvelteKit, PostgreSQL, SQLAlchemy, Polars, Pandas, NumPy, Google Gemini 2.5, Zerodha Kite API, WebSockets, Dash, Plotly, AG Grid, Tailwind CSS, Telegram API, JWT Auth
+      not a personal trading system. Multi-broker (Zerodha Kite / Dhan / Groww) live
+      order execution, options/derivatives analytics (Greeks, payoff diagrams, implied
+      volatility, backtesting with realistic slippage modeling), and an agent-driven
+      automation engine with an owned-session execution architecture, a prod-wide HALT
+      kill-switch, and a full audit trail. Real-time multi-account portfolio tracking
+      across NSE/NFO and MCX markets, AI-powered market intelligence (Google Gemini 2.5
+      Flash with Search grounding), a full partner ecosystem with KYC workflows,
+      contribution tracking and profit-share calculations, WebSocket push updates, and
+      Telegram/email alerts for loss thresholds and market open/close summaries. Built,
+      deployed, and operated end to end — broker integrations, risk controls, and infra —
+      with Claude Code as an AI engineering partner throughout: feature design,
+      multi-agent code review, and security auditing on a live, real-money system.
+    technology: Python, Litestar 2.x, SvelteKit, PostgreSQL, SQLAlchemy, Polars, Pandas, NumPy, Google Gemini 2.5, Zerodha Kite API, Dhan API, Groww API, WebSockets, Dash, Plotly, AG Grid, Tailwind CSS, Telegram API, JWT Auth
     additional information: |
       **Project: RamboQuant Analytics — FinTech SaaS & Derivatives Platform**
       **Description:** This project aims to develop a sophisticated algorithmic trading platform designed to identify and capitalize on short-term market inefficiencies in option prices.

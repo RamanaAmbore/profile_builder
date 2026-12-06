@@ -429,7 +429,24 @@
                @click="if(!$event.target.closest('a')) $dispatch('card-lock',{title:$el.dataset.tipTitle,body:$el.dataset.tipBody,url:$el.dataset.tipUrl,cta:$el.dataset.tipCta})">
         <div class="grid lg:grid-cols-[1.35fr_1fr] gap-0">
           <div class="relative aspect-[16/9] lg:aspect-auto lg:min-h-[320px] bg-slate-100 overflow-hidden rounded-l-2xl">
+            {% if p.images %}
+            {# Multi-screenshot gallery — 2x2 grid, click any tile to open it large in the lightbox. #}
+            <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-0.5 p-0.5">
+              {% for img in p.images %}
+              <button type="button"
+                      class="group/thumb relative overflow-hidden rounded-md bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+                      @click.stop="$dispatch('lightbox-open', {src: '/images/{{ img.file }}', label: '{{ img.label }}'})">
+                <img src="/images/{{ img.file }}" alt="{{ name }} — {{ img.label }}"
+                     class="absolute inset-0 w-full h-full object-cover group-hover/thumb:scale-[1.06] transition-transform duration-500" />
+                <span class="absolute bottom-1 left-1.5 text-[9px] font-mono uppercase tracking-widest text-white/90 bg-black/40 px-1.5 py-0.5 rounded">{{ img.label }}</span>
+                <div class="absolute inset-0 bg-black/0 group-hover/thumb:bg-black/10 transition-colors"></div>
+              </button>
+              {% endfor %}
+            </div>
+            {% elif p.image %}
+            {# Backward-compatible single-image fallback for any portfolio entry without a gallery. #}
             <img src="/images/{{ p.image }}" alt="{{ name }}" class="absolute inset-0 w-full h-full object-cover group-hover/port:scale-[1.03] transition-transform duration-500" />
+            {% endif %}
             <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-white/80 lg:from-transparent via-white/10 lg:via-transparent lg:to-white/80 pointer-events-none"></div>
           </div>
           <div class="p-6 md:p-8 flex flex-col justify-center">
@@ -659,6 +676,36 @@
   </template>
   <!-- Arrow pointing down toward the footer -->
   <div class="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-slate-900"></div>
+</div>
+
+<!-- ======== Screenshot Lightbox ======== -->
+<!-- Global, event-driven, same pattern as the Card Info Panel above —
+     any thumbnail on the page can open it via $dispatch('lightbox-open', {src, label}).
+     Thumbnails that live inside a clickable card must use @click.stop so this
+     doesn't also trigger that card's own card-lock dispatch. -->
+<div x-cloak
+     x-data="{ open: false, src: '', label: '' }"
+     @lightbox-open.window="open = true; src = $event.detail.src; label = $event.detail.label || '';"
+     @keydown.escape.window="open = false"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     class="fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-10"
+     @click="open = false">
+  <button @click.stop="open = false"
+          class="absolute top-4 right-4 md:top-6 md:right-6 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10" aria-label="Close">
+    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+  <figure class="max-w-5xl w-full" @click.stop>
+    <img :src="src" :alt="label" class="w-full h-auto rounded-xl shadow-2xl shadow-black/50 border border-white/10" />
+    <figcaption x-show="label" x-text="label" class="text-center text-white/70 text-sm font-mono mt-3 uppercase tracking-widest"></figcaption>
+  </figure>
 </div>
 
 <footer class="fixed bottom-0 left-0 right-0 z-40 py-2 border-t border-slate-200/70 bg-slate-50 backdrop-blur-sm">
