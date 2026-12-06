@@ -640,8 +640,8 @@
        url: '',
        cta: 'Open',
        _t: null,
-       peek(d) { clearTimeout(this._t); const _s=v=>(!v||v==='None'||v==='undefined'||v==='null')?'':v; this.title=_s(d.title); this.body=_s(d.body); this.url=_s(d.url); this.cta=_s(d.cta)||'Open'; this.vis=true; },
-       lock(d) { clearTimeout(this._t); this.peek(d); this.pin=true; },
+       peek(d) { if(this.pin) return; clearTimeout(this._t); const _s=v=>(!v||v==='None'||v==='undefined'||v==='null')?'':v; this.title=_s(d.title); this.body=_s(d.body); this.url=_s(d.url); this.cta=_s(d.cta)||'Open'; this.vis=true; },
+       lock(d) { const _s=v=>(!v||v==='None'||v==='undefined'||v==='null')?'':v; if(this.pin && this.title===_s(d.title)){ this.close(); return; } clearTimeout(this._t); this.pin=false; this.peek(d); this.pin=true; },
        release() { if(!this.pin){ this._t=setTimeout(()=>{ this.vis=false; },120); } },
        close() { this.pin=false; this.vis=false; }
      }"
