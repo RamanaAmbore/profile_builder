@@ -1,16 +1,8 @@
-// Hide the branded preloader once the page (incl. deferred Tailwind/Alpine
-// scripts) has fully loaded. A short grace period after `load` lets Tailwind's
-// own JIT finish injecting its generated classes, so content underneath is
-// actually styled correctly by the time the preloader fades away.
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const preloader = document.getElementById('preloader');
-    if (!preloader) return;
-    preloader.style.opacity = '0';
-    preloader.style.pointerEvents = 'none';
-    setTimeout(() => preloader.remove(), 400);
-  }, 150);
-});
+// Preloader dismissal lives in base.html, in an inline <script> right next to
+// the preloader div itself -- not here. This file's own <script> tag is
+// non-deferred and sits near the end of body, which actually runs BEFORE the
+// deferred Tailwind scripts execute, so it was the wrong place for timing
+// logic that needs to happen AFTER Tailwind's classes are applied.
 
 // Reveal on scroll
 const revealObserver = new IntersectionObserver((entries) => {
