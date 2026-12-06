@@ -114,7 +114,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/static/css/style.css" />
-  <script>
+  <!-- tailwindcdn.js must load (and define window.tailwind) BEFORE this config
+       script runs, or `tailwind.config = {...}` throws ReferenceError and every
+       custom theme color/class (accent-cyan, accent-indigo, font-display, ...)
+       silently never gets generated. Both scripts carry `defer` so they execute
+       in this exact relative order right after parsing, without blocking render. -->
+  <script defer src="/static/js/tailwindcdn.js"></script>
+  <script defer>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -155,7 +161,6 @@
       },
     };
   </script>
-  <script defer src="/static/js/tailwindcdn.js"></script>
   <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
 </head>
 <body class="bg-bg-900 text-slate-800 font-sans antialiased selection:bg-accent-cyan/25 selection:text-slate-900">
